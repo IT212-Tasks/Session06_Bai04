@@ -1,0 +1,12 @@
+Thực hành Tích hợp API Vận chuyển Bất đồng bộ (Technical Learning Prompts)
+
+
+BÀI 4: Thực hành Tích hợp API Vận chuyển Bất đồng bộ (Technical Learning Prompts) (100 điểm)
+Bối cảnh: Đơn hàng sau khi đặt thành công cần được đồng bộ sang hệ thống vận chuyển của đối tác bên thứ ba (như Giao Hàng Nhanh hoặc Viettel Post) qua API. Để không làm chậm luồng xử lý chính của người dùng, Tech Lead yêu cầu gọi API này một cách bất đồng bộ (Asynchronous/Non-blocking). Bạn chưa từng sử dụng thư viện WebClient (Spring WebFlux) để gọi API bất đồng bộ.
+Nhiệm vụ: Hãy vận dụng bộ 4 kỹ năng viết Prompt học kiến thức kỹ thuật để thiết kế một đoạn Prompt tối ưu nhờ AI hướng dẫn và sinh mã nguồn:
+(Level-based Explanation): Yêu cầu AI giải thích cơ chế hoạt động bất đồng bộ và Non-blocking của WebClient ở 2 cấp độ: Cấp độ 1 cho người mới bắt đầu (sử dụng phép ẩn dụ trong cuộc sống thực tế như đặt món ăn tại nhà hàng); Cấp độ 2 cho Senior Developer với các thuật ngữ chuyên sâu (Event Loop, Reactive Streams, Mono/Flux).
+(Comparative Analysis): Yêu cầu lập bảng so sánh chi tiết giữa RestTemplate (Blocking) và WebClient (Non-blocking) về: Mức tiêu thụ tài nguyên hệ thống (Thread, RAM) và Số lượng kết nối tối đa khi hệ thống xử lý 10,000 yêu cầu đồng thời.
+(Practical Examples): Viết class Java Spring Boot DeliveryIntegrationService sử dụng WebClient để gửi thông tin đơn hàng (POST request). Ràng buộc kỹ thuật: Cấu hình Connection Timeout là 5 giây, có cơ chế tự động Retry 3 lần nếu gặp lỗi sập mạng hoặc Timeout trước khi ném ra ngoại lệ và ghi log bằng @Slf4j.
+Yêu cầu đầu ra:
+Nội dung Prompt học tập kiến thức kỹ thuật nâng cao do bạn thiết kế.
+Minh chứng chạy thực tế: Sao chép toàn bộ text log phản hồi của AI (gồm các phần giải thích đa cấp độ, bảng so sánh và class Java DeliveryIntegrationService hoàn chỉnh).
